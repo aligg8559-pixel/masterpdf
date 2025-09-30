@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Attachment Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 15px; margin: 5px; background: #007cba; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #005a87; }
+        .result { margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 3px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>File Attachment Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Direct File Input Test</h2>
+        <input type="file" id="testFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.png" />
+        <button onclick="testFileInput()">Test File Input</button>
+        <div id="fileInputResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Drag & Drop Test</h2>
+        <div id="dropZone" style="width: 300px; height: 150px; border: 2px dashed #007cba; text-align: center; line-height: 150px; margin: 10px 0;">
+            Drop file here
+        </div>
+        <div id="dropResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. MasterPdf Integration Test</h2>
+        <button onclick="testMasterPdfIntegration()">Test MasterPdf File Handling</button>
+        <div id="integrationResult" class="result"></div>
+    </div>
+
+    <script>
+        // Test file input
+        function testFileInput() {
+            const fileInput = document.getElementById('testFileInput');
+            const result = document.getElementById('fileInputResult');
+            
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                result.innerHTML = `<div class="success">✅ File selected: ${file.name} (${(file.size/1024).toFixed(2)} KB)</div>`;
+                result.className = "result success";
+            } else {
+                result.innerHTML = `<div class="error">❌ No file selected</div>`;
+                result.className = "result error";
+            }
+        }
+        
+        // Setup drag and drop
+        const dropZone = document.getElementById('dropZone');
+        const dropResult = document.getElementById('dropResult');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '#e6f7ff';
+        });
+        
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '';
+        });
+        
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '';
+            
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                dropResult.innerHTML = `<div class="success">✅ File dropped: ${file.name} (${(file.size/1024).toFixed(2)} KB)</div>`;
+                dropResult.className = "result success";
+            } else {
+                dropResult.innerHTML = `<div class="error">❌ No file dropped</div>`;
+                dropResult.className = "result error";
+            }
+        });
+        
+        // Test MasterPdf integration
+        function testMasterPdfIntegration() {
+            const result = document.getElementById('integrationResult');
+            
+            // Create a mock file
+            const mockFile = new File(["test content"], "test.pdf", {
+                type: "application/pdf",
+                lastModified: new Date()
+            });
+            
+            // Test if handleFileForQuick function exists
+            if (typeof handleFileForQuick === 'function') {
+                try {
+                    handleFileForQuick(mockFile);
+                    result.innerHTML = `<div class="success">✅ MasterPdf file handler called successfully</div>`;
+                    result.className = "result success";
+                } catch (error) {
+                    result.innerHTML = `<div class="error">❌ Error calling MasterPdf handler: ${error.message}</div>`;
+                    result.className = "result error";
+                }
+            } else {
+                result.innerHTML = `<div class="error">❌ MasterPdf file handler not found</div>`;
+                result.className = "result error";
+            }
+        }
+        
+        // Also test the actual MasterPdf functions if they exist
+        window.addEventListener('load', () => {
+            console.log('Test page loaded');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Start Button Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 15px; margin: 5px; background: #007cba; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #005a87; }
+        .result { margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 3px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Start Button Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Direct Element Access Test</h2>
+        <button onclick="testElementAccess()">Test Element Access</button>
+        <div id="elementResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Event Listener Test</h2>
+        <button id="testButton">Test Button</button>
+        <div id="eventResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. MasterPdf Integration Test</h2>
+        <button onclick="testMasterPdfButton()">Test MasterPdf Start Button</button>
+        <div id="integrationResult" class="result"></div>
+    </div>
+
+    <script>
+        // Test element access
+        function testElementAccess() {
+            const result = document.getElementById('elementResult');
+            
+            const startButton = document.getElementById('startConvertBtn');
+            const fileInput = document.getElementById('fileInput');
+            
+            if (startButton && fileInput) {
+                result.innerHTML = `<div class="success">✅ Both elements found successfully</div>`;
+                result.className = "result success";
+            } else {
+                result.innerHTML = `<div class="error">❌ Elements not found - StartButton: ${!!startButton}, FileInput: ${!!fileInput}</div>`;
+                result.className = "result error";
+            }
+        }
+        
+        // Test event listener
+        document.addEventListener('DOMContentLoaded', function() {
+            const testButton = document.getElementById('testButton');
+            const eventResult = document.getElementById('eventResult');
+            
+            if (testButton) {
+                testButton.addEventListener('click', function() {
+                    eventResult.innerHTML = `<div class="success">✅ Event listener working correctly</div>`;
+                    eventResult.className = "result success";
+                });
+                eventResult.innerHTML = `<div class="result">✅ Event listener attached</div>`;
+            } else {
+                eventResult.innerHTML = `<div class="error">❌ Test button not found</div>`;
+                eventResult.className = "result error";
+            }
+        });
+        
+        // Test MasterPdf button
+        function testMasterPdfButton() {
+            const result = document.getElementById('integrationResult');
+            
+            try {
+                // Try to access the MasterPdf start button
+                const startButton = document.getElementById('startConvertBtn');
+                const fileInput = document.getElementById('fileInput');
+                
+                if (startButton && fileInput) {
+                    result.innerHTML = `<div class="success">✅ MasterPdf elements accessible</div>`;
+                    result.className = "result success";
+                    
+                    // Test if it has event listeners by checking its properties
+                    result.innerHTML += `<div class="result">Button type: ${startButton.type || 'N/A'}</div>`;
+                    result.innerHTML += `<div class="result">Button tag: ${startButton.tagName}</div>`;
+                } else {
+                    result.innerHTML = `<div class="error">❌ MasterPdf elements not accessible</div>`;
+                    result.className = "result error";
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error testing MasterPdf button: ${error.message}</div>`;
+                result.className = "result error";
+            }
+        }
+    </script>
+</body>
+</html>
